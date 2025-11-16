@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metronome App</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; }
+        #metronome { width: 200px; height: 200px; border: 5px solid black; border-radius: 50%; display: flex; justify-content: center; align-items: center; position: relative; }
+        #bpm { position: absolute; font-size: 24px; }
+        #controls { margin-top: 20px; }
+        button { margin: 0 10px; padding: 10px 20px; font-size: 16px; }
+        #speedDial { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div id="metronome">
+        <div id="bpm">120 BPM</div>
+    </div>
+    <div id="controls">
+        <button id="playStopButton">Play</button>
+        <div id="speedDialContainer" style="margin-top: 20px;">
+    <input type="range" id="speedDial" min="40" max="208" value="120" style="transform: rotate(-90deg);" />
+    <label for="speedDial" id="bpmLabel">120 BPM</label>
+</div>
+    </div>
+    <script>
+        const playStopButton = document.getElementById('playStopButton');
+        const speedDial = document.getElementById('speedDial');
+        const bpmDisplay = document.getElementById('bpm');
+        let isPlaying = false;
+        let metronomeInterval;
+
+        playStopButton.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            playStopButton.textContent = isPlaying ? 'Stop' : 'Play';
+            if (isPlaying) {
+                startMetronome();
+            } else {
+                stopMetronome();
+            }
+        });
+
+        speedDial.addEventListener('input', (event) => {
+            bpmDisplay.textContent = `${event.target.value} BPM`;
+            if (isPlaying) {
+                stopMetronome();
+                startMetronome();
+            }
+        });
+
+        function startMetronome() {
+            const bpm = parseInt(speedDial.value);
+            const interval = 60000 / bpm;
+            metronomeInterval = setInterval(() => {
+                document.getElementById('metronome').style.border = '5px solid red';
+                setTimeout(() => {
+                    document.getElementById('metronome').style.border = '5px solid black';
+                }, 100);
+                console.log('Tick'); // Placeholder for sound
+            }, interval);
+        }
+
+        function stopMetronome() {
+            clearInterval(metronomeInterval);
+        }
+    </script>
+</body>
+</html>
